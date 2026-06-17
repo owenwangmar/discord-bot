@@ -1,24 +1,21 @@
-import discord
+import sys
 import os
-from dotenv import load_dotenv
-load_dotenv()
-TOKEN = "YOUR TOKEN HERE"
-GUILD = os.getenv('Python Bot Making Class')
-client = discord.Client()
 
-@client.event
-async def on_ready():
-    for guild in client.guilds:
-        print(
-            f'{client.user} is connected to the following guild:\n'
-            f'{guild.name}(id: {guild.id})'
-        )
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
+from shared import create_bot, load_token, run_bot, setup_on_ready
+
+TOKEN = load_token()
+client = create_bot()
+setup_on_ready(client)
+
 
 @client.event
 async def on_message(message):
     if message.author == client.user:
         return
     else:
-        await message.channel.send('%s' % message.content)
+        await message.channel.send("%s" % message.content)
 
-client.run(TOKEN)
+
+run_bot(client, TOKEN)
